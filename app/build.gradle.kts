@@ -1,3 +1,15 @@
+import org.gradle.api.provider.ValueSource
+import org.gradle.api.provider.ValueSourceParameters
+
+/**
+ * Seconds since 2026-01-01 UTC: grows with every build, so a newer APK always installs over an
+ * older one and never counts as a downgrade. Read through a ValueSource, so the configuration
+ * cache can't freeze it.
+ */
+abstract class BuildVersionCode : ValueSource<Int, ValueSourceParameters.None> {
+    override fun obtain(): Int = ((System.currentTimeMillis() / 1000) - 1_767_225_600L).toInt()
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -16,7 +28,7 @@ android {
         applicationId = "com.vasik96.compose.haierac"
         minSdk = 35
         targetSdk = 37
-        versionCode = 1
+        versionCode = providers.of(BuildVersionCode::class) {}.get()
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

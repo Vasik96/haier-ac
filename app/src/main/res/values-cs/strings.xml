@@ -12,8 +12,7 @@
     <string name="cancel">Zrušit</string>
 
     <!-- Přihlášení -->
-    <string name="login_title">Přihlášení do hOn</string>
-    <string name="login_subtitle">Použij e-mail a heslo ke svému účtu Haier hOn.</string>
+    <string name="login_subtitle">Přihlas se ke svému účtu hOn a ovládej klimatizaci.</string>
     <string name="login_email">E-mail</string>
     <string name="login_password">Heslo</string>
     <string name="login_button">Přihlásit se</string>
@@ -215,4 +214,7 @@
     <string name="self_clean_locked">Cyklus nejde přerušit; ovládání se odemkne po jeho dokončení.</string>
     <string name="add_device">Přidat zařízení</string>
     <string name="add_device_explain">Nová zařízení se párují v oficiální aplikaci hOn: naskenuješ kód na jednotce a připojíš ji tam ke své Wi-Fi. Po přidání se tady objeví automaticky.</string>
+    <string name="password_show">Zobrazit</string>
+    <string name="password_hide">Skrýt</string>
+    <string name="login_failed">Přihlášení se nepovedlo</string>
 </resources>

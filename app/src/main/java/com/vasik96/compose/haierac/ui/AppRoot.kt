@@ -1,5 +1,6 @@
 package com.vasik96.compose.haierac.ui
 
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.annotation.StringRes
@@ -86,7 +87,8 @@ fun AppRoot(viewModel: HonViewModel = viewModel()) {
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
     LaunchedEffect(viewModel) {
-        viewModel.messages.collect { snackbarHostState.showSnackbar(it.text(context)) }
+        // None of the messages has an action: a short toast, not a snackbar over the controls.
+        viewModel.messages.collect { Toast.makeText(context, it.text(context), Toast.LENGTH_SHORT).show() }
     }
 
     AnimatedContent(
@@ -141,6 +143,12 @@ private fun MainTabs(viewModel: HonViewModel, state: AppState, snackbarHostState
     val realtimeOwner = LocalLifecycleOwner.current
     LaunchedEffect(viewModel, realtimeOwner) {
         realtimeOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.listenRealtime() }
+    }
+
+    // Names, schedules and firmware aren't in the live updates: reload them on return and every few minutes.
+    val freshOwner = LocalLifecycleOwner.current
+    LaunchedEffect(viewModel, freshOwner) {
+        freshOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.keepFresh() }
     }
 
     // Poll the selected air conditioner while its controls are shown and the app is visible.
@@ -198,7 +206,7 @@ private fun MainTabs(viewModel: HonViewModel, state: AppState, snackbarHostState
                             device = device,
                             actions = ApplianceSettingsActions(
                                 onBack = { settingsMac = null },
-                                onLoadFirmware = { viewModel.loadFirmware(mac) },
+                                onLoadFirmware = { quiet -> viewModel.loadFirmware(mac, quiet) },
                                 onUpdateFirmware = { viewModel.updateFirmware(mac, it) },
                                 onSelfClean = { viewModel.startSelfClean(mac, it) },
                             ),
@@ -249,7 +257,7 @@ private fun scheduleActions(viewModel: HonViewModel, mac: String) = ScheduleActi
 )
 
 private fun acActions(viewModel: HonViewModel, mac: String) = AcActions(
-    onRetry = { viewModel.loadDevice(mac) },
+    onRetry = { viewModel.refreshAll(mac) },
     onPower = { on ->
         if (!on) viewModel.cancelPendingTemperature(mac)
         viewModel.command(mac) { ac, state -> if (on) ac.powerOnPlan(state) else ac.powerOffPlan() }

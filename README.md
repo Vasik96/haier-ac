@@ -4,6 +4,14 @@ A fast, native Android app for controlling Haier air conditioners connected to t
 
 > **Unofficial.** This project is not affiliated with, endorsed by or supported by Haier or the hOn app. It talks to the same cloud service as the official app, which can change at any time.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/main_ui.png" alt="Controls" width="300">
+  &nbsp;&nbsp;
+  <img src="docs/appliance_settings.png" alt="Appliance settings" width="300">
+</p>
+
 ## Features
 
 - **Instant start:** the last known state appears right away, then refreshes in the background.

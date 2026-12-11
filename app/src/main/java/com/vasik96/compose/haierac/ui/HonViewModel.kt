@@ -7,7 +7,7 @@ import androidx.lifecycle.viewModelScope
 import android.util.Log
 import com.vasik96.compose.haierac.data.RealtimeEvent
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.map
 import com.vasik96.compose.haierac.R
 import com.vasik96.compose.haierac.data.AirConditioner
@@ -108,6 +108,8 @@ class HonViewModel(application: Application) : AndroidViewModel(application) {
     /** Until when cloud state is ignored after a command: the cloud reports the old state for a few seconds. */
     private val holdUntil = mutableMapOf<String, Long>()
     private val realtimeRefreshJobs = mutableMapOf<String, Job>()
+    /** When the appliance list (names, firmware, added or removed appliances) was last loaded. */
+    private var appliancesLoadedAt = 0L
 
     /** True while the MQTT connection is up; polling is then only a fallback. */
     @Volatile
@@ -216,11 +218,13 @@ class HonViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try {
                 val appliances = api.appliances()
+                appliancesLoadedAt = System.currentTimeMillis()
                 val previous = _state.value.appliances.associateBy { it.macAddress }
                 _state.update { s ->
                     s.copy(
                         appliances = appliances,
                         appliancesLoading = false,
+                        appliancesError = null,
                         devices = s.devices.filterKeys { mac -> appliances.any { it.macAddress == mac } },
                     )
                 }
@@ -366,6 +370,35 @@ class HonViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * While the app is visible: reloads what live updates don't carry, so changes made elsewhere
+     * (e.g. a rename or a schedule in the hOn app, a new firmware) show up without a restart.
+     * Call from a lifecycle-aware scope; it runs at once when the app comes back to the foreground.
+     */
+    suspend fun keepFresh() {
+        while (true) {
+            if (System.currentTimeMillis() - appliancesLoadedAt > MIN_RELOAD_MS) {
+                loadAppliances()
+                _state.value.selectedMac?.let { refreshExtras(it) }
+            }
+            delay(BACKGROUND_RELOAD_MS)
+        }
+    }
+
+    /** The refresh button: the state, the appliance list, schedules and firmware. */
+    fun refreshAll(mac: String) {
+        loadDevice(mac)
+        loadAppliances()
+        refreshExtras(mac)
+    }
+
+    /** Reloads schedules and firmware campaigns that were loaded before (others load when shown). */
+    private fun refreshExtras(mac: String) {
+        val device = _state.value.devices[mac] ?: return
+        if (device.schedules.value != null) loadSchedules(mac)
+        if (device.firmware.value != null) loadFirmware(mac, quiet = true)
+    }
+
     /** Polls the appliance state while the caller is active (call from a lifecycle-aware scope). */
     suspend fun pollDevice(mac: String) {
         while (true) {
@@ -380,7 +413,8 @@ class HonViewModel(application: Application) : AndroidViewModel(application) {
      */
     suspend fun listenRealtime() {
         _state.map { s -> s.appliances.takeIf { s.phase == Phase.LoggedIn }.orEmpty() }
-            .distinctUntilChanged()
+            // Reconnect only when the subscriptions change: not when an appliance gets renamed.
+            .distinctUntilChangedBy { list -> list.map { it.macAddress to it.topics } }
             .collectLatest { appliances ->
                 if (appliances.isEmpty()) return@collectLatest
                 var backoff = REALTIME_RETRY_MIN_MS
@@ -620,12 +654,13 @@ class HonViewModel(application: Application) : AndroidViewModel(application) {
 
     // --- Firmware -------------------------------------------------------------------------------
 
-    fun loadFirmware(mac: String) {
+    /** [quiet]: a background refresh keeps the current list on screen instead of showing a spinner. */
+    fun loadFirmware(mac: String, quiet: Boolean = false) {
         val api = api ?: return
         val device = _state.value.devices[mac] ?: _state.value.appliances.firstOrNull { it.macAddress == mac }
             ?.let { DeviceState(it, loading = false).also { d -> updateDevice(mac) { it ?: d } } } ?: return
         if (device.firmware.loading) return
-        updateDevice(mac) { it?.copy(firmware = it.firmware.copy(loading = true, error = null)) }
+        updateDevice(mac) { it?.copy(firmware = it.firmware.copy(loading = !quiet || it.firmware.value == null, error = null)) }
         viewModelScope.launch {
             try {
                 val campaigns = api.firmwareCampaigns(device.appliance)
@@ -692,6 +727,10 @@ class HonViewModel(application: Application) : AndroidViewModel(application) {
         const val REALTIME_STABLE_MS = 60_000L
         const val HOLD_AFTER_COMMAND_MS = 8_000L
         const val TEMPERATURE_DEBOUNCE_MS = 700L
+        /** Background reload of the appliance list, schedules and firmware while visible. */
+        const val BACKGROUND_RELOAD_MS = 5 * 60_000L
+        /** Don't reload sooner than this when the app comes back to the foreground. */
+        const val MIN_RELOAD_MS = 30_000L
         /** Commands are refetched at least this often, even with the same firmware. */
         const val COMMANDS_CACHE_MS = 7L * 24 * 60 * 60 * 1000
     }

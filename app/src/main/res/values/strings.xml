@@ -12,8 +12,7 @@
     <string name="cancel">Cancel</string>
 
     <!-- Login -->
-    <string name="login_title">Sign in to hOn</string>
-    <string name="login_subtitle">Use the email and password of your Haier hOn account.</string>
+    <string name="login_subtitle">Sign in to your hOn account to control your air conditioner.</string>
     <string name="login_email">Email</string>
     <string name="login_password">Password</string>
     <string name="login_button">Sign in</string>
@@ -213,4 +212,7 @@
     <string name="self_clean_locked">The cycle can\'t be interrupted; the controls unlock when it finishes.</string>
     <string name="add_device">Add device</string>
     <string name="add_device_explain">New appliances are paired in the official hOn app: you scan the code on the unit and connect it to your Wi-Fi there. Once it is added, it shows up here automatically.</string>
+    <string name="password_show">Show</string>
+    <string name="password_hide">Hide</string>
+    <string name="login_failed">Couldn\'t sign in</string>
 </resources>

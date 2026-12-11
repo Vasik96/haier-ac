@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -58,7 +59,8 @@ import com.vasik96.compose.haierac.ui.components.text
 
 class ApplianceSettingsActions(
     val onBack: () -> Unit,
-    val onLoadFirmware: () -> Unit,
+    /** quiet: refresh in the background, keeping the current list on screen. */
+    val onLoadFirmware: (quiet: Boolean) -> Unit,
     val onUpdateFirmware: (OtaCampaign) -> Unit,
     val onSelfClean: (SelfClean) -> Unit,
 )
@@ -72,13 +74,14 @@ fun ApplianceSettingsScreen(
 ) {
     val appliance = device.appliance
     val ac = device.ac
-    val status = ac?.status(device.state)
+    val status = remember(ac, device.state) { ac?.status(device.state) }
     var confirmClean by rememberSaveable { mutableStateOf<SelfClean?>(null) }
     var confirmUpdate by rememberSaveable { mutableStateOf<String?>(null) }
     var wifiHelp by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(appliance.macAddress) {
-        if (device.firmware.value == null) actions.onLoadFirmware()
+        // Every time the screen opens: an update may have been released or installed since.
+        actions.onLoadFirmware(device.firmware.value != null)
     }
 
     confirmClean?.let { kind ->
@@ -152,7 +155,7 @@ fun ApplianceSettingsScreen(
             FirmwareGroup(
                 installed = appliance.fwVersion,
                 firmware = device.firmware,
-                onRefresh = actions.onLoadFirmware,
+                onRefresh = { actions.onLoadFirmware(false) },
                 onUpdate = { confirmUpdate = it.jobId },
             )
         }
