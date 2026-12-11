@@ -7,10 +7,12 @@ A fast, native Android app for controlling Haier air conditioners connected to t
 ## Screenshots
 
 <p align="center">
-  <img src="docs/main_ui.png" alt="Controls" width="300">
+  <img src="docs/main_ui.png" alt="Controls" height="545">
   &nbsp;&nbsp;
-  <img src="docs/appliance_settings.png" alt="Appliance settings" width="300">
+  <img src="docs/appliance_settings.png" alt="Appliance settings" height="545">
 </p>
+
+<p align="center"><sub>Illustration screenshots. The app contains more screens and features; they aren't shown here because they would reveal personal information (account email, serial number, MAC address).</sub></p>
 
 ## Features
 
