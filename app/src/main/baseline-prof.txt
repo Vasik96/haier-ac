@@ -1,0 +1,13 @@
+# Baseline profile: the app's own code is compiled ahead of time at install, so the first launches
+# don't run it interpreted (Compose and the other libraries ship their own profiles).
+HSPLcom/vasik96/compose/haierac/**->**(**)**
+Lcom/vasik96/compose/haierac/**;
+# Networking and JSON on the startup path.
+HSPLokhttp3/**->**(**)**
+Lokhttp3/**;
+HSPLokio/**->**(**)**
+Lokio/**;
+HSPLkotlinx/serialization/json/**->**(**)**
+Lkotlinx/serialization/json/**;
+HSPLkotlinx/coroutines/**->**(**)**
+Lkotlinx/coroutines/**;

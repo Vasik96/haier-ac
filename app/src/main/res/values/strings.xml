@@ -1,0 +1,216 @@
+<resources>
+    <string name="app_name">Haier AC</string>
+
+    <!-- Navigation -->
+    <string name="nav_control">Control</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="retry">Retry</string>
+    <string name="refresh">Refresh</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Login -->
+    <string name="login_title">Sign in to hOn</string>
+    <string name="login_subtitle">Use the email and password of your Haier hOn account.</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_note">Your password is encrypted on this device and only sent to the hOn cloud.</string>
+
+    <!-- Control -->
+    <string name="status_running">On</string>
+    <string name="status_running_mode">On · %1$s</string>
+    <string name="status_off">Off</string>
+    <string name="status_offline">Offline</string>
+    <string name="control_connecting">Connecting to %1$s…</string>
+    <string name="control_no_ac_title">No air conditioner</string>
+    <string name="control_no_ac_body">There is no air conditioner in this hOn account. Add it in the hOn app first.</string>
+    <string name="control_off_hint">Turn the air conditioner on to change its settings.</string>
+    <string name="device_offline">The air conditioner is not connected to the hOn cloud. Check its Wi-Fi.</string>
+    <string name="device_sending">Sending</string>
+    <string name="power">Power</string>
+    <string name="power_off">Off</string>
+    <string name="turn_on">Turn on</string>
+    <string name="turn_off">Turn off</string>
+    <string name="target_temperature">Target</string>
+    <string name="temperature_value">%1$s°</string>
+    <string name="temperature_unknown">--°</string>
+    <string name="temperature_up">Raise temperature</string>
+    <string name="temperature_down">Lower temperature</string>
+    <string name="indoor">Indoor %1$s°</string>
+    <string name="outdoor">Outdoor %1$s°</string>
+    <string name="humidity">Humidity %1$s %%</string>
+    <string name="section_mode">Mode</string>
+    <string name="section_fan">Fan speed</string>
+    <string name="section_airflow">Airflow</string>
+    <string name="section_features">Features</string>
+    <string name="features_on_count">%1$d of %2$d on</string>
+
+    <string name="mode_auto">Auto</string>
+    <string name="mode_cool">Cool</string>
+    <string name="mode_dry">Dry</string>
+    <string name="mode_heat">Heat</string>
+    <string name="mode_fan">Fan</string>
+
+    <string name="fan_auto">Auto</string>
+    <string name="fan_low">Low</string>
+    <string name="fan_medium">Medium</string>
+    <string name="fan_high">High</string>
+
+    <string name="feature_turbo">Turbo</string>
+    <string name="feature_turbo_desc">Reaches the target temperature faster; turns off the silent and night modes</string>
+    <string name="feature_quiet">Quiet</string>
+    <string name="feature_quiet_desc">Lowest fan noise</string>
+    <string name="feature_sleep">Sleep</string>
+    <string name="feature_sleep_desc">Gradually adjusts the temperature at night</string>
+    <string name="feature_eco">Eco</string>
+    <string name="feature_eco_desc">Saves energy</string>
+    <string name="feature_frost_guard">10 °C heating</string>
+    <string name="feature_frost_guard_desc">Keeps the room above 10 °C</string>
+    <string name="feature_display">Display</string>
+    <string name="feature_display_desc">Screen on the indoor unit</string>
+
+    <!-- Devices -->
+    <string name="devices_section_ac">Air conditioners</string>
+    <string name="devices_section_other">Other appliances</string>
+    <string name="devices_not_supported">Not supported by this app</string>
+    <string name="devices_selected">Selected</string>
+    <string name="devices_empty_title">No appliances</string>
+    <string name="devices_empty_body">No appliances were found in this hOn account.</string>
+    <plurals name="devices_count">
+        <item quantity="one">%d unit</item>
+        <item quantity="other">%d units</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic">Material You</string>
+    <string name="settings_dynamic_body">Use colors from your wallpaper</string>
+    <string name="settings_general">General</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_account">hOn account</string>
+    <string name="settings_signed_in">Signed in</string>
+    <string name="settings_sign_out_body">Remove the saved account from this device</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_body">The saved email and password will be removed from this device.</string>
+
+    <!-- Rename -->
+    <string name="rename">Rename</string>
+    <string name="rename_title">Rename air conditioner</string>
+    <string name="rename_label">Name</string>
+    <string name="rename_save">Save</string>
+    <string name="rename_done">Name saved to your hOn account</string>
+    <string name="rename_too_short">The name must have at least 3 characters.</string>
+    <string name="rename_special_characters">The name can\'t contain special characters like ! @ # $ % / = +</string>
+    <string name="rename_duplicate">Another appliance already has this name.</string>
+
+    <!-- Errors -->
+    <string name="error_title">Can\'t load data</string>
+    <string name="error_missing_credentials">Enter your email and password.</string>
+    <string name="error_auth">Sign-in failed</string>
+    <string name="error_api">hOn error</string>
+    <string name="error_network">Can\'t reach the hOn cloud. Check your internet connection.</string>
+    <string name="error_unknown">Something went wrong</string>
+    <string name="error_not_supported">This air conditioner doesn\'t support that setting.</string>
+    <string name="feature_uv">UV</string>
+    <string name="feature_uv_desc">UV lamp sterilizes the air passing through the unit</string>
+    <string name="airflow_vertical">Vertical direction</string>
+    <string name="airflow_horizontal">Horizontal direction</string>
+    <string name="airflow_swing">Swing</string>
+    <string name="airflow_position">Position %1$d</string>
+    <string name="eco_pilot">Eco Pilot</string>
+    <string name="eco_pilot_off">Off</string>
+    <string name="eco_pilot_avoid">Avoid people</string>
+    <string name="eco_pilot_follow">Follow people</string>
+    <string name="eco_pilot_avoid_short">Avoid</string>
+    <string name="eco_pilot_follow_short">Follow</string>
+    <string name="status_self_cleaning">Self-cleaning</string>
+    <string name="appliance_settings">Appliance settings</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="ok">OK</string>
+    <string name="section_maintenance">Maintenance</string>
+    <string name="self_clean">Self-clean</string>
+    <string name="self_clean_desc">Freezes and thaws the indoor coil to wash dust away</string>
+    <string name="self_clean_56">Steri-Clean 56 °C</string>
+    <string name="self_clean_56_desc">Heats the indoor coil to 56 °C to remove bacteria</string>
+    <string name="self_clean_running">Running now</string>
+    <string name="self_clean_start">Start</string>
+    <string name="self_clean_confirm">The air conditioner turns on and cleans its indoor heat exchanger: it freezes it so the ice traps dust, then thaws it and the water carries the dirt away to the drain. It may blow cold, then warm air and be louder than usual for a while.</string>
+    <string name="self_clean_56_confirm">The air conditioner turns on and heats its indoor heat exchanger to 56 °C to kill bacteria and mould. The room is not heated to 56 °C, but the unit blows warm air and the room gets warmer for a while. Better leave the room during the cycle, and keep children and pets away from the unit.</string>
+    <string name="section_firmware">Firmware</string>
+    <string name="firmware_check">Check for updates</string>
+    <string name="firmware_checking">Checking for updates…</string>
+    <string name="firmware_check_failed">Could not check for updates</string>
+    <string name="firmware_installed">Installed version %1$s</string>
+    <string name="firmware_up_to_date">Firmware is up to date</string>
+    <string name="firmware_up_to_date_body">No update is offered for this appliance</string>
+    <string name="firmware_available">Update available</string>
+    <string name="firmware_available_body">Tap to install the new firmware</string>
+    <string name="firmware_available_version">Version %1$s · tap to install</string>
+    <string name="firmware_in_progress">Updating…</string>
+    <string name="firmware_in_progress_body">The appliance downloads and installs the firmware; keep it powered</string>
+    <string name="firmware_failed">The last update failed</string>
+    <string name="firmware_update_title">Update firmware?</string>
+    <string name="firmware_update_body">The air conditioner downloads the update over Wi-Fi and restarts. Keep it plugged in and don\'t use it until it finishes.</string>
+    <string name="firmware_update">Update</string>
+    <string name="firmware_update_started">Firmware update started</string>
+    <string name="section_wifi">Wi-Fi network</string>
+    <string name="wifi_connected">Connected to hOn</string>
+    <string name="wifi_connected_body">The appliance is online over Wi-Fi</string>
+    <string name="wifi_change">Change Wi-Fi network</string>
+    <string name="wifi_change_body">Pairs the appliance again in the hOn app</string>
+    <string name="wifi_change_explain">The appliance learns a new network only during pairing: you reset its Wi-Fi with the remote and the phone sends the new password directly to it, over Bluetooth or its own hotspot. The hOn cloud can\'t do that remotely, so this step is done in the official hOn app (appliance → settings → Wi-Fi).</string>
+    <string name="wifi_open_hon">Open hOn</string>
+    <string name="section_info">Information</string>
+    <string name="info_model">Model</string>
+    <string name="info_code">Product code</string>
+    <string name="info_serial">Serial number</string>
+    <string name="info_mac">MAC address</string>
+    <string name="info_firmware">Firmware version</string>
+    <string name="section_schedules">Schedules</string>
+    <string name="schedules_active_count">%1$d of %2$d on</string>
+    <string name="schedules_empty">No scheduled programs. Add one to turn the air conditioner on or off at a set time.</string>
+    <string name="schedule_add">Add schedule</string>
+    <string name="schedule_new">New schedule</string>
+    <string name="schedule_action">Action</string>
+    <string name="schedule_kind_on_off">On &amp; off</string>
+    <string name="schedule_kind_on">Turn on</string>
+    <string name="schedule_kind_off">Turn off</string>
+    <string name="schedule_temperature">Temperature</string>
+    <string name="schedule_time">Time</string>
+    <string name="schedule_start">Turn on at</string>
+    <string name="schedule_end">Turn off at</string>
+    <string name="schedule_next_day">The next day</string>
+    <string name="schedule_repeat">Repeat</string>
+    <string name="frequency_once">Once</string>
+    <string name="frequency_everyday">Every day</string>
+    <string name="frequency_weekly">Days</string>
+    <string name="frequency_unknown">Custom</string>
+    <string name="schedule_save">Save schedule</string>
+    <string name="schedule_created">Schedule saved</string>
+    <string name="schedule_deleted">Schedule deleted</string>
+    <string name="schedule_on_at">On at %1$s</string>
+    <string name="schedule_off_at">Off at %1$s</string>
+    <string name="schedule_no_time">Schedule</string>
+    <string name="schedule_paused">paused</string>
+    <string name="schedule_active">Active</string>
+    <string name="schedule_delete">Delete schedule</string>
+    <string name="schedule_delete_title">Delete schedule?</string>
+    <string name="schedule_delete_body">The schedule %1$s will be removed from your hOn account.</string>
+    <string name="self_clean_warning_title">Start %1$s?</string>
+    <string name="self_clean_no_stop">Once started, the cycle can\'t be stopped from this app: the controls stay locked until the air conditioner finishes and turns off by itself.</string>
+    <string name="self_clean_locked">The cycle can\'t be interrupted; the controls unlock when it finishes.</string>
+    <string name="add_device">Add device</string>
+    <string name="add_device_explain">New appliances are paired in the official hOn app: you scan the code on the unit and connect it to your Wi-Fi there. Once it is added, it shows up here automatically.</string>
+</resources>

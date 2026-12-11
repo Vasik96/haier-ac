@@ -1,0 +1,218 @@
+<resources>
+    <string name="app_name">Haier AC</string>
+
+    <!-- Navigace -->
+    <string name="nav_control">Ovládání</string>
+    <string name="nav_devices">Zařízení</string>
+    <string name="nav_settings">Nastavení</string>
+
+    <!-- Obecné -->
+    <string name="retry">Zkusit znovu</string>
+    <string name="refresh">Obnovit</string>
+    <string name="cancel">Zrušit</string>
+
+    <!-- Přihlášení -->
+    <string name="login_title">Přihlášení do hOn</string>
+    <string name="login_subtitle">Použij e-mail a heslo ke svému účtu Haier hOn.</string>
+    <string name="login_email">E-mail</string>
+    <string name="login_password">Heslo</string>
+    <string name="login_button">Přihlásit se</string>
+    <string name="login_note">Heslo je v tomto zařízení zašifrované a posílá se jen do cloudu hOn.</string>
+
+    <!-- Ovládání -->
+    <string name="status_running">Zapnuto</string>
+    <string name="status_running_mode">Zapnuto · %1$s</string>
+    <string name="status_off">Vypnuto</string>
+    <string name="status_offline">Offline</string>
+    <string name="control_connecting">Připojování k %1$s…</string>
+    <string name="control_no_ac_title">Žádná klimatizace</string>
+    <string name="control_no_ac_body">V tomto účtu hOn není žádná klimatizace. Nejdřív ji přidej v aplikaci hOn.</string>
+    <string name="control_off_hint">Nastavení můžeš měnit, až bude klimatizace zapnutá.</string>
+    <string name="device_offline">Klimatizace není připojená ke cloudu hOn. Zkontroluj její Wi-Fi.</string>
+    <string name="device_sending">Odesílání</string>
+    <string name="power">Napájení</string>
+    <string name="power_off">Vypnuto</string>
+    <string name="turn_on">Zapnout</string>
+    <string name="turn_off">Vypnout</string>
+    <string name="target_temperature">Cílová</string>
+    <string name="temperature_value">%1$s°</string>
+    <string name="temperature_unknown">--°</string>
+    <string name="temperature_up">Zvýšit teplotu</string>
+    <string name="temperature_down">Snížit teplotu</string>
+    <string name="indoor">Uvnitř %1$s°</string>
+    <string name="outdoor">Venku %1$s°</string>
+    <string name="humidity">Vlhkost %1$s %%</string>
+    <string name="section_mode">Režim</string>
+    <string name="section_fan">Rychlost ventilátoru</string>
+    <string name="section_airflow">Proudění vzduchu</string>
+    <string name="section_features">Funkce</string>
+    <string name="features_on_count">Zapnuto %1$d z %2$d</string>
+
+    <string name="mode_auto">Auto</string>
+    <string name="mode_cool">Chlazení</string>
+    <string name="mode_dry">Sušení</string>
+    <string name="mode_heat">Topení</string>
+    <string name="mode_fan">Větrání</string>
+
+    <string name="fan_auto">Auto</string>
+    <string name="fan_low">Nízká</string>
+    <string name="fan_medium">Střední</string>
+    <string name="fan_high">Vysoká</string>
+
+    <string name="feature_turbo">Turbo</string>
+    <string name="feature_turbo_desc">Rychleji dosáhne cílové teploty; vypne tichý a noční režim</string>
+    <string name="feature_quiet">Tichý režim</string>
+    <string name="feature_quiet_desc">Nejnižší hluk ventilátoru</string>
+    <string name="feature_sleep">Spánek</string>
+    <string name="feature_sleep_desc">V noci postupně upravuje teplotu</string>
+    <string name="feature_eco">Eco</string>
+    <string name="feature_eco_desc">Šetří energii</string>
+    <string name="feature_frost_guard">Temperování 10 °C</string>
+    <string name="feature_frost_guard_desc">Udrží v místnosti alespoň 10 °C</string>
+    <string name="feature_display">Displej</string>
+    <string name="feature_display_desc">Displej na vnitřní jednotce</string>
+
+    <!-- Zařízení -->
+    <string name="devices_section_ac">Klimatizace</string>
+    <string name="devices_section_other">Ostatní spotřebiče</string>
+    <string name="devices_not_supported">Tato aplikace je nepodporuje</string>
+    <string name="devices_selected">Vybráno</string>
+    <string name="devices_empty_title">Žádné spotřebiče</string>
+    <string name="devices_empty_body">V tomto účtu hOn nejsou žádné spotřebiče.</string>
+    <plurals name="devices_count">
+        <item quantity="one">%d jednotka</item>
+        <item quantity="few">%d jednotky</item>
+        <item quantity="many">%d jednotky</item>
+        <item quantity="other">%d jednotek</item>
+    </plurals>
+
+    <!-- Nastavení -->
+    <string name="settings_appearance">Vzhled</string>
+    <string name="settings_theme">Motiv</string>
+    <string name="theme_system">Podle systému</string>
+    <string name="theme_light">Světlý</string>
+    <string name="theme_dark">Tmavý</string>
+    <string name="settings_dynamic">Material You</string>
+    <string name="settings_dynamic_body">Použít barvy podle tapety</string>
+    <string name="settings_general">Obecné</string>
+    <string name="settings_language">Jazyk</string>
+    <string name="settings_language_system">Podle systému</string>
+    <string name="settings_about">O aplikaci</string>
+    <string name="settings_version">Verze %1$s</string>
+    <string name="settings_account">Účet hOn</string>
+    <string name="settings_signed_in">Přihlášeno</string>
+    <string name="settings_sign_out_body">Odstranit uložený účet z tohoto zařízení</string>
+    <string name="sign_out">Odhlásit se</string>
+    <string name="sign_out_title">Odhlásit se?</string>
+    <string name="sign_out_body">Uložený e-mail a heslo budou z tohoto zařízení odstraněny.</string>
+
+    <!-- Přejmenování -->
+    <string name="rename">Přejmenovat</string>
+    <string name="rename_title">Přejmenovat klimatizaci</string>
+    <string name="rename_label">Název</string>
+    <string name="rename_save">Uložit</string>
+    <string name="rename_done">Název byl uložen do účtu hOn</string>
+    <string name="rename_too_short">Název musí mít alespoň 3 znaky.</string>
+    <string name="rename_special_characters">Název nesmí obsahovat speciální znaky jako ! @ # $ % / = +</string>
+    <string name="rename_duplicate">Tento název už má jiný spotřebič.</string>
+
+    <!-- Chyby -->
+    <string name="error_title">Data se nepodařilo načíst</string>
+    <string name="error_missing_credentials">Zadej e-mail a heslo.</string>
+    <string name="error_auth">Přihlášení se nezdařilo</string>
+    <string name="error_api">Chyba hOn</string>
+    <string name="error_network">Cloud hOn je nedostupný. Zkontroluj připojení k internetu.</string>
+    <string name="error_unknown">Něco se pokazilo</string>
+    <string name="error_not_supported">Tahle klimatizace toto nastavení nepodporuje.</string>
+    <string name="feature_uv">UV</string>
+    <string name="feature_uv_desc">UV lampa sterilizuje vzduch procházející jednotkou</string>
+    <string name="airflow_vertical">Svislý směr</string>
+    <string name="airflow_horizontal">Vodorovný směr</string>
+    <string name="airflow_swing">Kývání</string>
+    <string name="airflow_position">Poloha %1$d</string>
+    <string name="eco_pilot">Eco Pilot</string>
+    <string name="eco_pilot_off">Vypnuto</string>
+    <string name="eco_pilot_avoid">Mimo osoby</string>
+    <string name="eco_pilot_follow">Na osoby</string>
+    <string name="eco_pilot_avoid_short">Mimo</string>
+    <string name="eco_pilot_follow_short">Na osoby</string>
+    <string name="status_self_cleaning">Samočištění</string>
+    <string name="appliance_settings">Nastavení zařízení</string>
+    <string name="back">Zpět</string>
+    <string name="close">Zavřít</string>
+    <string name="ok">OK</string>
+    <string name="section_maintenance">Údržba</string>
+    <string name="self_clean">Samočištění</string>
+    <string name="self_clean_desc">Zmrazí a rozmrazí vnitřní výměník, aby smyl prach</string>
+    <string name="self_clean_56">Steri-Clean 56 °C</string>
+    <string name="self_clean_56_desc">Zahřeje vnitřní výměník na 56 °C a odstraní bakterie</string>
+    <string name="self_clean_running">Právě probíhá</string>
+    <string name="self_clean_start">Spustit</string>
+    <string name="self_clean_confirm">Klimatizace se zapne a vyčistí vnitřní výměník: zmrazí ho, led zachytí prach, pak ho rozmrazí a voda nečistoty odplaví do odtoku. Chvíli může foukat studený a pak teplý vzduch a být hlučnější než obvykle.</string>
+    <string name="self_clean_56_confirm">Klimatizace se zapne a zahřeje vnitřní výměník na 56 °C, aby zničila bakterie a plísně. Místnost se na 56 °C neohřívá, ale jednotka fouká teplý vzduch a v místnosti se na chvíli oteplí. Během cyklu je lepší z místnosti odejít a děti a zvířata držet od jednotky dál.</string>
+    <string name="section_firmware">Firmware</string>
+    <string name="firmware_check">Zkontrolovat aktualizace</string>
+    <string name="firmware_checking">Hledám aktualizace…</string>
+    <string name="firmware_check_failed">Aktualizace se nepodařilo zkontrolovat</string>
+    <string name="firmware_installed">Nainstalovaná verze %1$s</string>
+    <string name="firmware_up_to_date">Firmware je aktuální</string>
+    <string name="firmware_up_to_date_body">Pro toto zařízení není k dispozici žádná aktualizace</string>
+    <string name="firmware_available">K dispozici je aktualizace</string>
+    <string name="firmware_available_body">Klepnutím nainstalujete nový firmware</string>
+    <string name="firmware_available_version">Verze %1$s · klepnutím nainstalujete</string>
+    <string name="firmware_in_progress">Probíhá aktualizace…</string>
+    <string name="firmware_in_progress_body">Zařízení stahuje a instaluje firmware; nechte ho zapojené</string>
+    <string name="firmware_failed">Poslední aktualizace selhala</string>
+    <string name="firmware_update_title">Aktualizovat firmware?</string>
+    <string name="firmware_update_body">Klimatizace stáhne aktualizaci přes Wi-Fi a restartuje se. Nechte ji zapojenou a do dokončení ji nepoužívejte.</string>
+    <string name="firmware_update">Aktualizovat</string>
+    <string name="firmware_update_started">Aktualizace firmwaru byla spuštěna</string>
+    <string name="section_wifi">Wi-Fi síť</string>
+    <string name="wifi_connected">Připojeno k hOn</string>
+    <string name="wifi_connected_body">Zařízení je online přes Wi-Fi</string>
+    <string name="wifi_change">Změnit Wi-Fi síť</string>
+    <string name="wifi_change_body">Znovu spáruje zařízení v aplikaci hOn</string>
+    <string name="wifi_change_explain">Novou síť se zařízení naučí jen při párování: ovladačem resetujete jeho Wi-Fi a telefon mu nové heslo pošle napřímo přes Bluetooth nebo jeho vlastní hotspot. Cloud hOn to na dálku neumí, proto se tento krok dělá v oficiální aplikaci hOn (zařízení → nastavení → Wi-Fi).</string>
+    <string name="wifi_open_hon">Otevřít hOn</string>
+    <string name="section_info">Informace</string>
+    <string name="info_model">Model</string>
+    <string name="info_code">Kód produktu</string>
+    <string name="info_serial">Sériové číslo</string>
+    <string name="info_mac">MAC adresa</string>
+    <string name="info_firmware">Verze firmwaru</string>
+    <string name="section_schedules">Plánování</string>
+    <string name="schedules_active_count">Zapnuto %1$d z %2$d</string>
+    <string name="schedules_empty">Žádné naplánované programy. Přidejte plán, který klimatizaci v daný čas zapne nebo vypne.</string>
+    <string name="schedule_add">Přidat plán</string>
+    <string name="schedule_new">Nový plán</string>
+    <string name="schedule_action">Akce</string>
+    <string name="schedule_kind_on_off">Zap. a vyp.</string>
+    <string name="schedule_kind_on">Zapnout</string>
+    <string name="schedule_kind_off">Vypnout</string>
+    <string name="schedule_temperature">Teplota</string>
+    <string name="schedule_time">Čas</string>
+    <string name="schedule_start">Zapnout v</string>
+    <string name="schedule_end">Vypnout v</string>
+    <string name="schedule_next_day">Následující den</string>
+    <string name="schedule_repeat">Opakování</string>
+    <string name="frequency_once">Jednou</string>
+    <string name="frequency_everyday">Každý den</string>
+    <string name="frequency_weekly">Vybrané dny</string>
+    <string name="frequency_unknown">Vlastní</string>
+    <string name="schedule_save">Uložit plán</string>
+    <string name="schedule_created">Plán byl uložen</string>
+    <string name="schedule_deleted">Plán byl smazán</string>
+    <string name="schedule_on_at">Zapnout v %1$s</string>
+    <string name="schedule_off_at">Vypnout v %1$s</string>
+    <string name="schedule_no_time">Plán</string>
+    <string name="schedule_paused">pozastaveno</string>
+    <string name="schedule_active">Aktivní</string>
+    <string name="schedule_delete">Smazat plán</string>
+    <string name="schedule_delete_title">Smazat plán?</string>
+    <string name="schedule_delete_body">Plán %1$s bude odstraněn z vašeho účtu hOn.</string>
+    <string name="self_clean_warning_title">Spustit %1$s?</string>
+    <string name="self_clean_no_stop">Po spuštění už cyklus z této aplikace nejde zastavit: ovládání zůstane zamčené, dokud klimatizace cyklus nedokončí a sama se nevypne.</string>
+    <string name="self_clean_locked">Cyklus nejde přerušit; ovládání se odemkne po jeho dokončení.</string>
+    <string name="add_device">Přidat zařízení</string>
+    <string name="add_device_explain">Nová zařízení se párují v oficiální aplikaci hOn: naskenuješ kód na jednotce a připojíš ji tam ke své Wi-Fi. Po přidání se tady objeví automaticky.</string>
+</resources>
